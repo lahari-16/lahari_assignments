@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anthropic and the Claude models</title>
+<meta name="claude:search" content="An explainer page about Anthropic, the AI safety company, and its four current Claude models: Fable, Opus, Sonnet and Haiku. Click a model to see what it is for and where to use it, then scroll to a side-by-side comparison. Styled as a clean reference guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f3f5f7;--surface:#ffffff;--ink:#14212b;--muted:#53626e;--line:#d3dae0;
+  --accent:#1f5f8b;--accent-ink:#ffffff;--soft:#e4edf4;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c;--surface:#18222a;--ink:#e8eef3;--muted:#9fb0bc;--line:#2c3a45;
+  --accent:#6bb0dc;--accent-ink:#0b1318;--soft:#1f2e3a;}}
+:root[data-theme="dark"]{--bg:#0f161c;--surface:#18222a;--ink:#e8eef3;--muted:#9fb0bc;--line:#2c3a45;--accent:#6bb0dc;--accent-ink:#0b1318;--soft:#1f2e3a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.65;font-size:18px}
+main{max-width:920px;margin:0 auto;padding:48px 20px 72px}
+h1,h2,h3,.btn,th{font-family:"Space Grotesk",system-ui,sans-serif}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:1.6rem;margin:56px 0 12px}
+p{max-width:66ch;margin:0 0 14px}
+.lead{font-size:1.2rem;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:.95rem}
+.fact b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:1rem;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:18px;display:block}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn strong{display:block;font-size:1.35rem}
+.btn span{font-size:.9rem;opacity:.85;font-family:"Source Serif 4",Georgia,serif}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:16px}
+.panel h3{margin:0 0 6px;font-size:1.5rem}
+.panel h4{font-family:"Space Grotesk",system-ui,sans-serif;margin:18px 0 6px;font-size:1.05rem}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin-bottom:6px}
+.hint{color:var(--muted);font-size:.95rem;margin-top:10px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;font-family:"Space Grotesk",system-ui,sans-serif}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .2s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0 0 20px"><a href="../index.html" style="color:var(--accent);font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600">Back to all assignments</a></p>
+<h1>Anthropic and the Claude models</h1>
+<p class="lead">Anthropic is an AI safety and research company. It builds Claude, a family of AI models designed to be helpful, honest and harmless.</p>
+
+<div class="facts">
+  <div class="fact"><b>Who they are</b>An AI research and safety company founded in 2021 and based in San Francisco.</div>
+  <div class="fact"><b>What they make</b>Claude, available in the Claude app, through an API, and in coding and work tools.</div>
+  <div class="fact"><b>What they focus on</b>Building AI that is reliable, steerable and safe to use at scale.</div>
+</div>
+
+<h2>Pick a model</h2>
+<p>Each model fits a different balance of intelligence, speed and cost. Select one to see what it is for.</p>
+<div class="grid" id="buttons" role="group" aria-label="Claude models"></div>
+<div class="panel" id="panel" aria-live="polite"><p class="hint" style="margin:0">Select a model above to see why and where to use it.</p></div>
+
+<h2>Side-by-side comparison</h2>
+<div class="scroll"><table id="cmp"></table></div>
+<p class="hint">Ratings are relative within the family. Check Anthropic’s documentation for current pricing, limits and specifications.</p>
+
+<footer>Model names reflect the current Claude lineup (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5). For the latest details, visit anthropic.com.</footer>
+</main>
+<script>
+var M=[
+{n:"Fable 5.2",tag:"Most capable, with extra safeguards",tier:"Top tier (Mythos class)",speed:"Slowest",cost:"Highest",depth:"Deepest",
+ what:"Fable sits in Anthropic’s top tier and shares its underlying model with Mythos. It adds extra safety measures for sensitive areas such as biology and cybersecurity.",
+ why:["Highest reasoning depth in the lineup","Built-in safeguards for sensitive domains","Best for problems where being right matters more than being fast"],
+ where:["Hard research and analysis","Complex, long-running agent work","High-stakes review where quality outweighs cost"],best:"The hardest problems"},
+{n:"Opus 5.5",tag:"Deep reasoning for demanding work",tier:"Premium",speed:"Slower",cost:"High",depth:"Very deep",
+ what:"Opus is built for tasks that need sustained reasoning, careful planning and strong judgment.",
+ why:["Strong at multi-step problems","Reliable on large, complex codebases and documents","Good judgment on ambiguous tasks"],
+ where:["Architecture and difficult debugging","In-depth research and writing","Agents that plan and carry out long tasks"],best:"Complex, high-value tasks"},
+{n:"Sonnet 5.5",tag:"The balanced everyday workhorse",tier:"Mid-range",speed:"Fast",cost:"Moderate",depth:"Strong",
+ what:"Sonnet balances intelligence, speed and cost. It is the default choice for most people and most production apps.",
+ why:["Very capable at a moderate price","Quick enough for interactive use","Handles coding, writing and analysis well"],
+ where:["Chat assistants and customer support","Everyday coding and code review","Document summaries and data extraction"],best:"Most general-purpose work"},
+{n:"Haiku 5.5",tag:"Fastest and most economical",tier:"Light",speed:"Fastest",cost:"Lowest",depth:"Good",
+ what:"Haiku is the smallest and quickest model. It responds almost instantly at the lowest cost.",
+ why:["Near-instant responses","Cheapest to run at high volume","Ideal where latency matters"],
+ where:["Classification and tagging","Real-time chat and autocomplete","Sub-agents inside larger systems"],best:"High-volume, fast tasks"}
+];
+var b=document.getElementById("buttons"),p=document.getElementById("panel");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+M.forEach(function(m,i){
+  var e=document.createElement("button");e.className="btn";e.type="button";e.setAttribute("aria-pressed","false");
+  e.innerHTML="<strong>"+esc(m.n)+"</strong><span>"+esc(m.tag)+"</span>";
+  e.onclick=function(){
+    [].forEach.call(b.children,function(c){c.setAttribute("aria-pressed","false")});
+    e.setAttribute("aria-pressed","true");
+    var li=function(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")};
+    p.innerHTML="<h3>Claude "+esc(m.n)+"</h3><p>"+esc(m.what)+"</p><h4>Why use it</h4><ul>"+li(m.why)+"</ul><h4>Where to use it</h4><ul>"+li(m.where)+"</ul>";
+  };
+  b.appendChild(e);
+});
+var rows=[["Tier","tier"],["Reasoning depth","depth"],["Speed","speed"],["Cost","cost"],["Best for","best"]];
+var h="<thead><tr><th></th>"+M.map(function(m){return "<th>"+esc(m.n)+"</th>"}).join("")+"</tr></thead><tbody>";
+rows.forEach(function(r){h+="<tr><td>"+r[0]+"</td>"+M.map(function(m){return "<td>"+esc(m[r[1]])+"</td>"}).join("")+"</tr>"});
+document.getElementById("cmp").innerHTML=h+"</tbody>";
+</script>
+</body>
+</html>
